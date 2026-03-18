@@ -1,0 +1,823 @@
+/* ============================================================
+   SKYWAVE AIRLINES — Main Stylesheet
+   Theme: Navy & Sky Blue Airline Brand
+   Font: Bebas Neue (display) + DM Sans (body)
+   ============================================================ */
+
+:root {
+    --navy:       #0a1628;
+    --navy-mid:   #0f2044;
+    --navy-light: #1a3060;
+    --sky:        #1e6fff;
+    --sky-bright: #3d8bff;
+    --sky-light:  #e8f1ff;
+    --accent:     #f59e0b;
+    --accent-light: #fef3c7;
+    --white:      #ffffff;
+    --gray-50:    #f8fafc;
+    --gray-100:   #f1f5f9;
+    --gray-200:   #e2e8f0;
+    --gray-400:   #94a3b8;
+    --gray-600:   #475569;
+    --gray-800:   #1e293b;
+    --success:    #10b981;
+    --danger:     #ef4444;
+    --warning:    #f59e0b;
+    --radius:     12px;
+    --radius-sm:  8px;
+    --shadow:     0 4px 24px rgba(10,22,40,0.10);
+    --shadow-md:  0 8px 40px rgba(10,22,40,0.16);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, .display-font {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.04em;
+}
+
+a { text-decoration: none; }
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.skywave-navbar {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    padding: 0.75rem 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.skywave-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: var(--white) !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+}
+.skywave-brand i {
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+.skywave-brand:hover { opacity: 0.85; }
+
+.skywave-navbar .nav-link {
+    color: rgba(255,255,255,0.8) !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.75rem !important;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+}
+.skywave-navbar .nav-link:hover,
+.skywave-navbar .nav-link.active {
+    color: var(--white) !important;
+    background: rgba(255,255,255,0.1);
+}
+.skywave-navbar .nav-link i { margin-right: 4px; }
+
+.navbar-toggler { border-color: rgba(255,255,255,0.3); }
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Accent button */
+.btn-accent {
+    background: var(--accent);
+    color: var(--navy) !important;
+    border: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.btn-accent:hover {
+    background: #d97706;
+    color: var(--white) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(245,158,11,0.4);
+}
+
+/* ── Hero Section ─────────────────────────────────────────── */
+.hero-section {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #0e2d6b 100%);
+    color: var(--white);
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(30,111,255,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--gray-50);
+    clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+}
+
+.hero-title .accent-word { color: var(--accent); }
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.7;
+}
+
+.hero-plane-icon {
+    font-size: 8rem;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-20deg);
+}
+
+/* ── Search Card ──────────────────────────────────────────── */
+.search-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    padding: 2rem;
+    border: 1px solid var(--gray-200);
+    position: relative;
+    z-index: 1;
+    margin-top: -20px;
+}
+
+.search-card .card-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+}
+
+.search-card .form-control,
+.search-card .form-select {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-card .form-control:focus,
+.search-card .form-select:focus {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(30,111,255,0.12);
+    outline: none;
+}
+
+/* ── Cards & Panels ───────────────────────────────────────── */
+.sky-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.sky-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-header-navy {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 1.1rem 1.5rem;
+}
+.card-header-navy h5, .card-header-navy h4 {
+    margin: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+    font-size: 1.3rem;
+}
+
+/* ── Stats Cards (Dashboard) ──────────────────────────────── */
+.stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.stat-card .stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+.stat-icon-blue   { background: #dbeafe; color: var(--sky); }
+.stat-icon-green  { background: #d1fae5; color: var(--success); }
+.stat-icon-amber  { background: var(--accent-light); color: var(--accent); }
+.stat-icon-red    { background: #fee2e2; color: var(--danger); }
+
+.stat-card .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--navy);
+}
+.stat-card .stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-400);
+    font-weight: 600;
+}
+
+/* ── Flight Row Card ──────────────────────────────────────── */
+.flight-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--gray-200);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.flight-card:hover {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(30,111,255,0.1), var(--shadow);
+    transform: translateY(-2px);
+}
+.flight-route {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--navy);
+}
+.flight-route .route-arrow {
+    color: var(--sky);
+    font-size: 1.2rem;
+    margin: 0 0.5rem;
+}
+.flight-iata {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.flight-price-badge {
+    background: var(--sky-light);
+    color: var(--sky);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.flight-price-badge.business {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn-sky {
+    background: var(--sky);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+}
+.btn-sky:hover {
+    background: #1558d4;
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(30,111,255,0.35);
+}
+
+.btn-navy {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+}
+.btn-navy:hover {
+    background: var(--navy-light);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+/* ── Tables ───────────────────────────────────────────────── */
+.sky-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+.sky-table thead th {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.06em;
+    font-size: 0.9rem;
+    padding: 0.85rem 1rem;
+    border: none;
+}
+.sky-table thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+.sky-table thead th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
+.sky-table tbody tr {
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.15s;
+}
+.sky-table tbody tr:hover { background: var(--sky-light); }
+.sky-table tbody td {
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+/* ── Status Badges ────────────────────────────────────────── */
+.badge-scheduled  { background: #dbeafe; color: #1d4ed8; }
+.badge-confirmed  { background: #d1fae5; color: #065f46; }
+.badge-pending    { background: #fef3c7; color: #92400e; }
+.badge-cancelled  { background: #fee2e2; color: #991b1b; }
+.badge-completed  { background: #d1fae5; color: #065f46; }
+.badge-boarding   { background: #ede9fe; color: #5b21b6; }
+.badge-departed   { background: #e0f2fe; color: #075985; }
+.badge-arrived    { background: #d1fae5; color: #065f46; }
+.badge-delayed    { background: #fef3c7; color: #92400e; }
+.badge-checked_in { background: #d1fae5; color: #065f46; }
+.badge-refunded   { background: #f3e8ff; color: #7c3aed; }
+.badge-failed     { background: #fee2e2; color: #991b1b; }
+
+.status-badge {
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: inline-block;
+}
+
+/* ── Forms ────────────────────────────────────────────────── */
+.form-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+.form-card .form-card-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    padding: 1.5rem 2rem;
+}
+.form-card .form-card-header h3 {
+    margin: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+}
+.form-card .form-card-body { padding: 2rem; }
+
+.form-label-sky {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gray-600);
+    margin-bottom: 0.35rem;
+}
+
+.form-control-sky,
+.form-select-sky {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    width: 100%;
+}
+.form-control-sky:focus,
+.form-select-sky:focus {
+    outline: none;
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(30,111,255,0.1);
+}
+
+/* ── Sidebar (Admin/Staff) ────────────────────────────────── */
+.admin-sidebar {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+    min-height: calc(100vh - 66px);
+    width: 240px;
+    flex-shrink: 0;
+    padding: 1.5rem 1rem;
+    position: sticky;
+    top: 66px;
+    height: calc(100vh - 66px);
+    overflow-y: auto;
+}
+.admin-sidebar .sidebar-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.35);
+    font-weight: 700;
+    padding: 0.75rem 0.75rem 0.4rem;
+    margin-top: 0.5rem;
+}
+.admin-sidebar .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.65rem 0.75rem;
+    color: rgba(255,255,255,0.7);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    text-decoration: none;
+    margin-bottom: 2px;
+}
+.admin-sidebar .sidebar-link:hover,
+.admin-sidebar .sidebar-link.active {
+    background: rgba(30,111,255,0.25);
+    color: var(--white);
+}
+.admin-sidebar .sidebar-link.active {
+    background: var(--sky);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(30,111,255,0.35);
+}
+.admin-sidebar .sidebar-link i { font-size: 1rem; width: 20px; text-align: center; }
+
+.admin-layout {
+    display: flex;
+    align-items: flex-start;
+}
+.admin-content {
+    flex: 1;
+    padding: 2rem;
+    min-width: 0;
+}
+
+/* ── Page Header ──────────────────────────────────────────── */
+.page-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    padding: 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+.page-header::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+.page-header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+.page-header p { color: rgba(255,255,255,0.7); margin: 0; font-size: 0.9rem; }
+
+/* ── Seat Map ─────────────────────────────────────────────── */
+.seat-map-wrapper {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    border: 1px solid var(--gray-200);
+}
+.seat-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    align-items: center;
+}
+.seat {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px 8px 4px 4px;
+    border: 2px solid;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    transition: all 0.15s;
+    position: relative;
+}
+.seat.available.economy {
+    border-color: var(--sky);
+    background: var(--sky-light);
+    color: var(--sky);
+}
+.seat.available.business {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+}
+.seat.selected {
+    background: var(--sky) !important;
+    border-color: var(--sky) !important;
+    color: var(--white) !important;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(30,111,255,0.4);
+}
+.seat.booked {
+    background: var(--gray-200);
+    border-color: var(--gray-200);
+    color: var(--gray-400);
+    cursor: not-allowed;
+}
+.seat-aisle { width: 20px; }
+.seat-row-label {
+    width: 24px;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    font-weight: 600;
+}
+
+/* ── Auth Pages ───────────────────────────────────────────── */
+.auth-wrapper {
+    min-height: calc(100vh - 66px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 60%, var(--gray-50) 100%);
+    padding: 2rem;
+}
+.auth-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    overflow: hidden;
+    width: 100%;
+    max-width: 440px;
+}
+.auth-card-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    padding: 2rem;
+    text-align: center;
+    color: var(--white);
+}
+.auth-card-header .auth-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+}
+.auth-card-header .auth-logo i { color: var(--accent); }
+.auth-card-header h4 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    margin: 0;
+}
+.auth-card-body { padding: 2rem; }
+
+/* ── Alert Styles ─────────────────────────────────────────── */
+.alert-sky {
+    background: var(--sky-light);
+    border: 1px solid rgba(30,111,255,0.2);
+    color: #1558d4;
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+}
+.alert-success-sky {
+    background: #d1fae5;
+    border: 1px solid rgba(16,185,129,0.2);
+    color: #065f46;
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+}
+.alert-danger-sky {
+    background: #fee2e2;
+    border: 1px solid rgba(239,68,68,0.2);
+    color: #991b1b;
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.site-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding: 3rem 0 1.5rem;
+    margin-top: auto;
+}
+.footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+.footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+}
+.footer-heading {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-links li a {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: block;
+    padding: 3px 0;
+    transition: color 0.2s;
+}
+.footer-links li a:hover { color: var(--white); }
+.footer-contact {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 4px;
+}
+.footer-contact i { margin-right: 8px; color: var(--accent); }
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.6);
+    margin-right: 6px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+.footer-social a:hover {
+    background: var(--sky);
+    color: var(--white);
+}
+.footer-divider {
+    border-color: rgba(255,255,255,0.1);
+    margin: 2rem 0 1rem;
+}
+.footer-bottom p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+    margin: 0;
+}
+
+/* ── Features Section ─────────────────────────────────────── */
+.features-section { padding: 60px 0; }
+.feature-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    background: var(--white);
+    transition: all 0.25s;
+}
+.feature-card:hover {
+    border-color: var(--sky);
+    box-shadow: 0 8px 32px rgba(30,111,255,0.12);
+    transform: translateY(-4px);
+}
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--sky-light);
+    color: var(--sky);
+    font-size: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+.feature-card h5 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+}
+
+/* ── Destinations Section ─────────────────────────────────── */
+.dest-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: var(--navy);
+}
+.dest-card-body {
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0.4) 100%);
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+}
+.dest-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+.dest-price {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+        position: static;
+        padding: 1rem;
+    }
+    .admin-layout { flex-direction: column; }
+    .admin-content { padding: 1.25rem; }
+}
+
+@media (max-width: 768px) {
+    .hero-title { font-size: 3rem; }
+    .hero-plane-icon { display: none; }
+    .search-card { padding: 1.25rem; }
+}
+
+/* ── Utilities ────────────────────────────────────────────── */
+.text-sky   { color: var(--sky) !important; }
+.text-navy  { color: var(--navy) !important; }
+.text-accent { color: var(--accent) !important; }
+.bg-sky-light { background: var(--sky-light); }
+.rounded-sky  { border-radius: var(--radius); }
+.divider-dot::before { content: '·'; margin: 0 0.5rem; color: var(--gray-400); }
